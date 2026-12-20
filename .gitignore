@@ -1,0 +1,10 @@
+*.key
+*.env
+out/
+audio/
+panels_*/
+aud_*/
+*.mp4
+*.mp3
+*.wav
+__pycache__/
