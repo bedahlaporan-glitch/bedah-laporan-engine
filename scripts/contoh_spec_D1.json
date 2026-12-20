@@ -1,0 +1,586 @@
+{
+ "id": "D1",
+ "short": false,
+ "series": "ISU HARIAN · ENERGI & APBN",
+ "panels": [
+  {
+   "eyebrow": "SUBSIDI ENERGI 2026",
+   "title": "Harga asli satu liter Pertalite",
+   "src": "Kemenkeu, paparan APBN KiTa 13 Nov 2026 (dikutip Bloomberg Technoz)",
+   "text": "Satu liter Pertalite dijual sepuluh ribu rupiah. Tapi menurut Kementerian Keuangan, harga keekonomiannya per Oktober dua ribu dua puluh enam mencapai delapan belas ribu seratus dua rupiah. Di video ini kita bedah, siapa yang membayar selisih itu, berapa tagihannya sampai November, dan kenapa Desember menjadi bulan paling menentukan bagi APBN tahun ini.",
+   "els": [
+    {
+     "t": "row",
+     "children": [
+      {
+       "t": "big",
+       "value": "Rp10.000",
+       "label": "Harga jual Pertalite per liter",
+       "color": "white",
+       "at": "dijual"
+      },
+      {
+       "t": "big",
+       "value": "Rp18.102",
+       "label": "Harga keekonomian per liter, Okt 2026",
+       "at": "keekonomiannya"
+      }
+     ]
+    },
+    {
+     "t": "illus",
+     "kind": "pump",
+     "height": 300,
+     "at": "kita bedah"
+    }
+   ]
+  },
+  {
+   "eyebrow": "SOLAR",
+   "title": "Selisih solar lebih lebar lagi",
+   "src": "Kemenkeu, paparan APBN KiTa 13 Nov 2026 (dikutip Bloomberg Technoz)",
+   "text": "Untuk solar, angkanya lebih jauh lagi. Harga jualnya enam ribu delapan ratus rupiah per liter, sementara harga keekonomiannya menurut Kemenkeu dua puluh satu ribu empat ratus lima puluh tujuh rupiah. Menteri Keuangan Suahasil Nazara menyebut harga mulai meningkat sejak April. Simpan satu pertanyaan dulu: dari pos mana selisih ini dibayar, dan kenapa tagihannya justru menumpuk di akhir tahun? Kita jawab sebentar lagi.",
+   "els": [
+    {
+     "t": "row",
+     "children": [
+      {
+       "t": "big",
+       "value": "Rp6.800",
+       "label": "Harga jual solar per liter",
+       "color": "white",
+       "at": "Harga jualnya"
+      },
+      {
+       "t": "big",
+       "value": "Rp21.457",
+       "label": "Harga keekonomian per liter, Okt 2026",
+       "at": "dua puluh satu"
+      }
+     ]
+    },
+    {
+     "t": "card",
+     "text": "Pertanyaan: kenapa tagihannya menumpuk di akhir tahun?",
+     "sub": "Dijawab di tengah video",
+     "accent": true,
+     "at": "Simpan"
+    }
+   ]
+  },
+  {
+   "eyebrow": "CARA KERJANYA",
+   "title": "Dua pos: subsidi dan kompensasi",
+   "src": "Kemenkeu, APBN KiTa; diagram = ilustrasi",
+   "text": "Dalam APBN, bantuan harga energi dicatat di dua pos. Pertama, subsidi. Kedua, kompensasi, yaitu pembayaran pemerintah kepada badan usaha seperti Pertamina dan PLN atas selisih antara harga jual yang ditetapkan pemerintah dan harga keekonomiannya. Jadi ketika harga di SPBU tidak berubah, selisihnya tidak hilang. Selisih itu berpindah menjadi tagihan ke APBN.",
+   "els": [
+    {
+     "t": "illus",
+     "kind": "subsidi",
+     "height": 380,
+     "at": "dua pos"
+    },
+    {
+     "t": "row",
+     "children": [
+      {
+       "t": "card",
+       "text": "Subsidi",
+       "sub": "Pos belanja subsidi di APBN",
+       "at": "Pertama"
+      },
+      {
+       "t": "card",
+       "text": "Kompensasi",
+       "sub": "Selisih harga yang dibayar ke Pertamina dan PLN",
+       "accent": true,
+       "at": "Kedua"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "eyebrow": "REALISASI S.D. 30 NOVEMBER",
+   "title": "Tagihannya sudah Rp475,3 triliun",
+   "src": "Kemenkeu, Konferensi Pers APBN KiTa 14 Des 2026; Databoks 15 Des 2026",
+   "text": "Sampai tiga puluh November dua ribu dua puluh enam, realisasi belanja subsidi dan kompensasi sudah mencapai empat ratus tujuh puluh lima koma tiga triliun rupiah. Angka ini mencakup energi dan nonenergi, misalnya pupuk dan bunga KUR. Rinciannya: subsidi dua ratus sembilan puluh lima koma sembilan triliun, dan kompensasi seratus tujuh puluh sembilan koma empat triliun.",
+   "els": [
+    {
+     "t": "big",
+     "value": "Rp475,3 T",
+     "label": "Subsidi + kompensasi (energi & nonenergi), s.d. 30 Nov 2026",
+     "at": "realisasi"
+    },
+    {
+     "t": "bars",
+     "items": [
+      [
+       "Subsidi",
+       295.9,
+       "Rp295,9 T"
+      ],
+      [
+       "Kompensasi",
+       179.4,
+       "Rp179,4 T"
+      ]
+     ],
+     "at": "Rinciannya"
+    }
+   ]
+  },
+  {
+   "eyebrow": "DIBANDING 2025",
+   "title": "Naik 37,7% dan lewati anggaran",
+   "src": "Kemenkeu, Konferensi Pers APBN KiTa 14 Des 2026; Databoks 15 Des 2026",
+   "text": "Pada periode yang sama tahun lalu, Januari sampai November dua ribu dua puluh lima, angkanya tiga ratus empat puluh lima koma satu triliun rupiah. Artinya naik tiga puluh tujuh koma tujuh persen. Kemenkeu juga mencatat realisasi ini sudah seratus enam koma tiga persen dari anggaran yang ditetapkan. Dengan kata lain, sebelum Desember dimulai, pagunya sudah terlampaui.",
+   "els": [
+    {
+     "t": "bars",
+     "items": [
+      [
+       "Jan–Nov 2025",
+       345.1,
+       "Rp345,1 T"
+      ],
+      [
+       "Jan–Nov 2026",
+       475.3,
+       "Rp475,3 T"
+      ]
+     ],
+     "at": "tahun lalu"
+    },
+    {
+     "t": "row",
+     "children": [
+      {
+       "t": "big",
+       "value": "37,7%",
+       "label": "Kenaikan tahunan",
+       "at": "tiga puluh tujuh"
+      },
+      {
+       "t": "big",
+       "value": "106,3%",
+       "label": "Dari anggaran yang ditetapkan",
+       "color": "red",
+       "at": "seratus enam"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "eyebrow": "VOLUME JAN–NOV 2026",
+   "title": "Yang disalurkan ikut naik",
+   "src": "Kemenkeu, Konferensi Pers APBN KiTa 14 Des & 13 Nov 2026; Databoks 15 Des 2026",
+   "text": "Volume yang disalurkan juga naik. Sepanjang Januari sampai November, BBM bersubsidi mencapai tujuh belas koma satu juta kiloliter. LPG tiga kilogram tujuh koma dua lima juta metrik ton. Dan subsidi listrik menjangkau empat puluh tiga koma enam juta pelanggan. Hingga Oktober saja, volume BBM bersubsidi naik sembilan koma lima persen dibanding tahun sebelumnya.",
+   "els": [
+    {
+     "t": "row",
+     "children": [
+      {
+       "t": "big",
+       "value": "17,1 jt kL",
+       "label": "BBM bersubsidi (juta kiloliter)",
+       "at": "tujuh belas"
+      },
+      {
+       "t": "big",
+       "value": "7,25 jt MT",
+       "label": "LPG 3 kg (juta metrik ton)",
+       "color": "white",
+       "at": "LPG"
+      },
+      {
+       "t": "big",
+       "value": "43,6 jt",
+       "label": "Pelanggan listrik bersubsidi (juta)",
+       "at": "empat puluh tiga"
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "text": "Volume BBM bersubsidi s.d. Oktober 2026: naik 9,5% dibanding tahun sebelumnya",
+     "at": "Hingga Oktober"
+    }
+   ]
+  },
+  {
+   "eyebrow": "KENAPA MEMBENGKAK",
+   "title": "Asumsi APBN vs kenyataan",
+   "src": "DJSEF Kemenkeu, 11 Des 2026 (dikutip Investortrust); Bank Indonesia, JISDOR 11 Des 2026 (dikutip KabarBursa)",
+   "text": "Kenapa bisa membengkak? Lihat asumsinya. APBN dua ribu dua puluh enam disusun dengan asumsi kurs enam belas ribu lima ratus rupiah per dolar, dan harga minyak mentah Indonesia tujuh puluh dolar per barel. Kenyataannya, kurs JISDOR Bank Indonesia pada sebelas Desember berada di delapan belas ribu empat ratus dua puluh tiga rupiah per dolar. Harga minyak dunia dihitung dalam dolar, sehingga kurs ikut menentukan biayanya dalam rupiah.",
+   "els": [
+    {
+     "t": "row",
+     "children": [
+      {
+       "t": "big",
+       "value": "Rp16.500",
+       "label": "Asumsi kurs APBN 2026 per US$",
+       "color": "white",
+       "at": "asumsi kurs"
+      },
+      {
+       "t": "big",
+       "value": "Rp18.423",
+       "label": "JISDOR BI per US$, 11 Des 2026",
+       "color": "red",
+       "at": "JISDOR"
+      }
+     ]
+    },
+    {
+     "t": "card",
+     "text": "Asumsi harga minyak mentah Indonesia (ICP) di APBN 2026: US$70 per barel",
+     "at": "tujuh puluh dolar"
+    }
+   ]
+  },
+  {
+   "eyebrow": "JAWABAN PERTANYAAN TADI",
+   "title": "Siapa yang menanggung selisihnya?",
+   "src": "Kemenkeu via Investortrust, 7 & 11 Des 2026",
+   "text": "Sekarang jawaban pertanyaan tadi. Selisih harga itu ditanggung APBN. Pemerintah memperkirakan kebutuhan subsidi dan kompensasi energi sepanjang dua ribu dua puluh enam mencapai sekitar lima ratus triliun rupiah. Menurut analis kebijakan di Direktorat Jenderal Strategi Ekonomi dan Fiskal Kemenkeu, kekurangannya ditutup dengan realokasi dari program kementerian dan lembaga yang belum terealisasi penuh, dengan tujuan menjaga defisit tetap di bawah tiga persen PDB.",
+   "els": [
+    {
+     "t": "big",
+     "value": "Rp500 T",
+     "label": "Perkiraan kebutuhan subsidi & kompensasi energi 2026",
+     "at": "lima ratus"
+    },
+    {
+     "t": "card",
+     "text": "Kekurangan ditutup lewat realokasi program K/L yang belum terealisasi penuh",
+     "sub": "Tujuan: defisit tetap di bawah 3% PDB",
+     "accent": true,
+     "at": "realokasi"
+    }
+   ]
+  },
+  {
+   "eyebrow": "KENAPA DESEMBER",
+   "title": "Rp571,5 triliun dalam satu bulan",
+   "src": "Kemenkeu, Konferensi Pers APBN KiTa 14 Des 2026 (dikutip Antara/Metro TV)",
+   "text": "Lalu kenapa Desember? Sampai tiga puluh November, belanja pemerintah pusat baru dua ribu enam ratus tujuh puluh empat triliun rupiah, atau delapan puluh empat koma sembilan persen dari pagu. Dengan outlook akhir tahun tiga ribu dua ratus empat puluh lima koma lima triliun, Menteri Keuangan menyebut masih ada lima ratus tujuh puluh satu koma lima triliun yang dibelanjakan di bulan Desember saja. Terdiri dari belanja kementerian dan lembaga seratus delapan puluh tujuh koma lima triliun, dan belanja non kementerian lembaga tiga ratus delapan puluh empat triliun.",
+   "els": [
+    {
+     "t": "bars",
+     "items": [
+      [
+       "Belanja pusat s.d. 30 Nov",
+       2674,
+       "Rp2.674 T"
+      ],
+      [
+       "Outlook akhir 2026",
+       3245.5,
+       "Rp3.245,5 T"
+      ]
+     ],
+     "at": "belanja pemerintah pusat"
+    },
+    {
+     "t": "row",
+     "children": [
+      {
+       "t": "big",
+       "value": "Rp571,5 T",
+       "label": "Sisa belanja pusat untuk Desember",
+       "at": "lima ratus tujuh puluh satu"
+      },
+      {
+       "t": "card",
+       "text": "K/L: Rp187,5 T",
+       "sub": "Non-K/L: Rp384 T",
+       "at": "Terdiri"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "eyebrow": "KOMPENSASI",
+   "title": "Pencairan ke PLN dan Pertamina",
+   "src": "Kemenkeu, Konferensi Pers APBN KiTa 14 Des 2026 (dikutip iNews/RCTI+, Investortrust)",
+   "text": "Kompensasi energi termasuk dalam belanja non kementerian lembaga, bersama subsidi, manfaat pensiun, dan bunga utang. Sampai November, kompensasi yang sudah dibayar seratus tujuh puluh sembilan koma empat triliun rupiah. Dan untuk Desember, Menteri Keuangan menyebut pencairan kompensasi kepada PLN dan Pertamina paling tidak di atas seratus triliun rupiah.",
+   "els": [
+    {
+     "t": "illus",
+     "kind": "subsidi",
+     "height": 300,
+     "at": "Kompensasi energi"
+    },
+    {
+     "t": "row",
+     "children": [
+      {
+       "t": "big",
+       "value": "Rp179,4 T",
+       "label": "Kompensasi dibayar s.d. Nov 2026",
+       "color": "white",
+       "at": "sudah dibayar"
+      },
+      {
+       "t": "big",
+       "value": "> Rp100 T",
+       "label": "Pencairan kompensasi Desember (paling tidak)",
+       "count": false,
+       "at": "paling tidak"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "eyebrow": "DEFISIT",
+   "title": "Jaraknya ke batas 3% PDB",
+   "src": "Kemenkeu, rapat Komisi XI DPR 7 Des 2026 (dikutip Investortrust)",
+   "text": "Sampai November, defisit APBN tercatat empat ratus enam puluh empat koma tujuh triliun rupiah, atau satu koma delapan persen PDB. APBN dua ribu dua puluh enam semula dirancang dengan defisit dua koma enam delapan persen. Lewat laporan semester pertama, pemerintah memperkirakan defisit akhir tahun dua koma delapan lima persen. Batas yang diatur undang-undang adalah tiga persen PDB. Belanja besar Desember inilah yang akan menentukan posisi akhirnya.",
+   "els": [
+    {
+     "t": "note",
+     "text": "Defisit APBN s.d. November 2026: Rp464,7 T (1,8% PDB)",
+     "at": "defisit APBN"
+    },
+    {
+     "t": "bars",
+     "items": [
+      [
+       "Realisasi s.d. Nov",
+       1.8,
+       "1,8% PDB"
+      ],
+      [
+       "Rancangan awal APBN 2026",
+       2.68,
+       "2,68% PDB"
+      ],
+      [
+       "Outlook Laporan Semester I",
+       2.85,
+       "2,85% PDB"
+      ],
+      [
+       "Batas undang-undang",
+       3,
+       "3% PDB"
+      ]
+     ],
+     "maxv": 3,
+     "at": "semula"
+    }
+   ]
+  },
+  {
+   "eyebrow": "PEMBIAYAAN",
+   "title": "Defisit dibiayai dari mana?",
+   "src": "Kemenkeu, APBN KiTa; rapat Komisi XI DPR 7 Des 2026 (dikutip Investortrust)",
+   "text": "Lalu defisit itu dibiayai dari mana? Lewat utang. Hingga Oktober, pembiayaan utang neto mencapai enam ratus dua puluh sembilan koma tiga triliun rupiah, atau tujuh puluh lima koma enam persen dari rencana setahun delapan ratus tiga puluh dua koma dua triliun. Sumber utamanya surat berharga negara neto lima ratus delapan puluh enam koma satu triliun. Satu angka lagi yang perlu dicatat: Kemenkeu mencatat imbal hasil SUN sepuluh tahun di pasar sekunder tujuh koma lima sembilan persen pada sebelas November.",
+   "els": [
+    {
+     "t": "bars",
+     "items": [
+      [
+       "Pembiayaan utang neto s.d. Okt 2026",
+       629.3,
+       "Rp629,3 T"
+      ],
+      [
+       "Rencana setahun 2026",
+       832.2,
+       "Rp832,2 T"
+      ]
+     ],
+     "at": "pembiayaan utang"
+    },
+    {
+     "t": "row",
+     "children": [
+      {
+       "t": "card",
+       "text": "SBN neto s.d. Okt: Rp586,1 T",
+       "sub": "Sumber utama pembiayaan",
+       "at": "surat berharga"
+      },
+      {
+       "t": "big",
+       "value": "7,59%",
+       "label": "Imbal hasil SUN 10 tahun, 11 Nov 2026",
+       "color": "white",
+       "at": "imbal hasil"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "eyebrow": "SISI PENERIMAAN",
+   "title": "Harga komoditas juga mengangkat pendapatan",
+   "src": "Kemenkeu, rapat Komisi XI DPR 7 Des 2026 (dikutip Investortrust)",
+   "text": "Tapi gambarnya tidak hanya soal belanja. Pendapatan negara sampai November mencapai dua ribu sembilan ratus sembilan belas triliun rupiah, tumbuh dua puluh empat koma satu persen. Penerimaan negara bukan pajak hingga Oktober bahkan sudah seratus dua puluh koma dua persen dari target awal, antara lain ditopang harga minyak, mineral, dan batu bara. Hingga Oktober, penerimaan sumber daya alam migas seratus lima koma satu triliun rupiah, dan sumber daya alam nonmigas seratus lima puluh koma sembilan triliun. Jadi harga minyak yang sama, di satu sisi menambah penerimaan, di sisi lain memperbesar tagihan subsidi dan kompensasi.",
+   "els": [
+    {
+     "t": "row",
+     "children": [
+      {
+       "t": "big",
+       "value": "Rp2.919 T",
+       "label": "Pendapatan negara s.d. Nov 2026 (tumbuh 24,1%)",
+       "color": "green",
+       "at": "Pendapatan negara"
+      },
+      {
+       "t": "big",
+       "value": "120,2%",
+       "label": "PNBP s.d. Okt 2026 terhadap target awal",
+       "color": "green",
+       "at": "seratus dua puluh"
+      }
+     ]
+    },
+    {
+     "t": "bars",
+     "items": [
+      [
+       "PNBP SDA nonmigas s.d. Okt",
+       150.9,
+       "Rp150,9 T"
+      ],
+      [
+       "PNBP SDA migas s.d. Okt",
+       105.1,
+       "Rp105,1 T"
+      ]
+     ],
+     "at": "sumber daya alam migas"
+    }
+   ]
+  },
+  {
+   "eyebrow": "TERBAWA KE 2027?",
+   "title": "Sebagian beban bisa bergeser",
+   "src": "Riset Stockbit Sekuritas, dikutip KabarBursa 15 Des 2026 (analisis pihak ketiga)",
+   "text": "Ada satu hal lagi yang sering luput. Riset Stockbit Sekuritas yang dikutip KabarBursa pada lima belas Desember menilai defisit berpotensi melebar di bulan Desember menuju outlook dua koma delapan lima persen, seiring pencairan subsidi dan kompensasi energi lebih dari seratus triliun rupiah. Riset itu juga mencatat pemerintah menghadapi potensi kewajiban pembayaran kompensasi energi yang berlanjut ke tahun anggaran berikutnya. Artinya, sebagian beban dua ribu dua puluh enam berpotensi baru dibayar di dua ribu dua puluh tujuh.",
+   "els": [
+    {
+     "t": "card",
+     "text": "Defisit berpotensi melebar menuju outlook 2,85% PDB",
+     "sub": "Seiring pencairan subsidi & kompensasi energi lebih dari Rp100 T (Stockbit Sekuritas)",
+     "accent": true,
+     "at": "menilai"
+    },
+    {
+     "t": "card",
+     "text": "Potensi kewajiban kompensasi berlanjut ke tahun anggaran berikutnya",
+     "sub": "Analisis pihak ketiga, bukan keputusan pemerintah",
+     "danger": true,
+     "at": "potensi kewajiban"
+    }
+   ]
+  },
+  {
+   "eyebrow": "BAGAIMANA 2027",
+   "title": "Harga BBM subsidi tahun depan?",
+   "src": "Investortrust 11 Des 2026; detikOto 18 Jun 2026",
+   "text": "Pertanyaan terakhir: apakah harga BBM subsidi akan naik tahun depan? Sampai video ini dibuat, belum ada keputusan. Pada sebelas Desember, seorang analis kebijakan Kemenkeu menyebut opsi penyesuaian untuk dua ribu dua puluh tujuh masih ditinjau di tingkat teknokratis, dan keputusan akhirnya bersifat politik. Ia juga menyebut harga tidak naik sampai akhir dua ribu dua puluh enam. Sebelumnya, pada Juni dua ribu dua puluh enam, juru bicara Kementerian ESDM menyatakan harga BBM subsidi tidak akan naik.",
+   "els": [
+    {
+     "t": "timeline",
+     "points": [
+      [
+       "Jun 2026",
+       "Jubir ESDM: harga BBM subsidi tidak naik"
+      ],
+      [
+       "11 Des 2026",
+       "Analis Kemenkeu: opsi 2027 masih ditinjau"
+      ],
+      [
+       "2027",
+       "Belum ada keputusan"
+      ]
+     ],
+     "ats": [
+      "belum ada keputusan",
+      "sebelas Desember",
+      "teknokratis"
+     ]
+    },
+    {
+     "t": "note",
+     "text": "Harga disebut tidak naik sampai akhir 2026 (analis Kemenkeu, 11 Des 2026)",
+     "at": "juru bicara"
+    }
+   ]
+  },
+  {
+   "eyebrow": "RINGKASAN",
+   "title": "Tiga angka untuk diingat",
+   "src": "Kemenkeu, APBN KiTa 13 Nov & 14 Des 2026",
+   "text": "Jadi, tiga angka yang perlu diingat. Pertama, delapan belas ribu seratus dua rupiah, harga keekonomian Pertalite per Oktober, dibanding harga jual sepuluh ribu. Kedua, empat ratus tujuh puluh lima koma tiga triliun rupiah, realisasi subsidi dan kompensasi sampai November, sudah melampaui anggaran. Ketiga, lima ratus tujuh puluh satu koma lima triliun rupiah, sisa belanja pusat yang dibelanjakan di bulan Desember.",
+   "els": [
+    {
+     "t": "flow",
+     "nodes": [
+      "Rp18.102/liter\nkeekonomian Pertalite",
+      "Rp475,3 T\nsubsidi + kompensasi",
+      "Rp571,5 T\nsisa belanja Desember"
+     ],
+     "ats": [
+      "Pertama",
+      "Kedua",
+      "Ketiga"
+     ]
+    }
+   ]
+  },
+  {
+   "eyebrow": "CATATAN BEDAH LAPORAN",
+   "title": "Catatan bedah laporan",
+   "opinion": true,
+   "src": "Pendapat channel Bedah Laporan",
+   "text": "Catatan bedah laporan. Ini pendapat saya, bukan fakta. Yang paling perlu dicermati bukan hanya besarnya subsidi, tetapi jarak antara asumsi APBN dan kenyataan: kurs dan harga minyak yang meleset membuat tagihan energi membengkak jauh sebelum ada keputusan apa pun soal harga di SPBU. Selama sebagian tagihan ini dibayar lewat realokasi akhir tahun, publik layak mendapat laporan berkala yang lebih rinci tentang berapa kompensasi yang dibayarkan, kepada siapa, dan kapan.",
+   "els": [
+    {
+     "t": "card",
+     "text": "Jarak asumsi APBN dan kenyataan membuat tagihan energi membengkak",
+     "accent": true,
+     "at": "jarak"
+    },
+    {
+     "t": "card",
+     "text": "Publik layak mendapat laporan kompensasi yang berkala dan rinci",
+     "sub": "Berapa, kepada siapa, dan kapan",
+     "at": "publik layak"
+    }
+   ]
+  },
+  {
+   "eyebrow": "SUBSCRIBE",
+   "title": "Bedah Laporan",
+   "outro": true,
+   "src": "Daftar sumber lengkap ada di deskripsi",
+   "text": "Kalau video ini membantu, subscribe channel Bedah Laporan. Isu harian tiap Senin dan Rabu, Cara Kerja tiap Selasa dan Kamis, dan edisi laporan tiap Jumat. Semua sumber lengkap ada di deskripsi. Sampai jumpa di bedah berikutnya.",
+   "els": [
+    {
+     "t": "flow",
+     "nodes": [
+      "Isu harian\nSenin & Rabu",
+      "Cara Kerja\nSelasa & Kamis",
+      "Edisi laporan\nJumat"
+     ],
+     "ats": [
+      "Isu harian",
+      "Cara Kerja",
+      "edisi laporan"
+     ]
+    }
+   ]
+  }
+ ]
+}

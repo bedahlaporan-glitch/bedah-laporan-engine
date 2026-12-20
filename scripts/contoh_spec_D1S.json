@@ -1,0 +1,98 @@
+{
+ "id": "D1S",
+ "short": true,
+ "series": "",
+ "panels": [
+  {
+   "eyebrow": "SUBSIDI ENERGI 2026",
+   "title": "Harga asli Pertalite",
+   "src": "Kemenkeu, APBN KiTa 13 Nov 2026",
+   "text": "Pertalite dijual sepuluh ribu rupiah per liter. Tapi menurut Kementerian Keuangan, harga keekonomiannya per Oktober dua ribu dua puluh enam delapan belas ribu seratus dua rupiah.",
+   "els": [
+    {
+     "t": "big",
+     "value": "Rp10.000",
+     "label": "Harga jual per liter",
+     "color": "white",
+     "at": "dijual"
+    },
+    {
+     "t": "big",
+     "value": "Rp18.102",
+     "label": "Harga keekonomian, Okt 2026",
+     "at": "keekonomiannya"
+    },
+    {
+     "t": "illus",
+     "kind": "pump",
+     "height": 360,
+     "at": "Kementerian"
+    }
+   ]
+  },
+  {
+   "eyebrow": "SOLAR",
+   "title": "Solar lebih jauh lagi",
+   "src": "Kemenkeu, APBN KiTa 13 Nov 2026",
+   "text": "Solar lebih jauh lagi. Dijual enam ribu delapan ratus rupiah, keekonomiannya dua puluh satu ribu empat ratus lima puluh tujuh rupiah.",
+   "els": [
+    {
+     "t": "big",
+     "value": "Rp6.800",
+     "label": "Harga jual solar per liter",
+     "color": "white",
+     "at": "Dijual"
+    },
+    {
+     "t": "big",
+     "value": "Rp21.457",
+     "label": "Harga keekonomian, Okt 2026",
+     "at": "dua puluh satu"
+    }
+   ]
+  },
+  {
+   "eyebrow": "S.D. 30 NOV 2026",
+   "title": "Tagihan ke APBN",
+   "src": "Kemenkeu, APBN KiTa 14 Des 2026",
+   "text": "Selisihnya ditanggung APBN. Sampai tiga puluh November, subsidi dan kompensasi sudah empat ratus tujuh puluh lima koma tiga triliun rupiah, naik tiga puluh tujuh koma tujuh persen dari tahun lalu.",
+   "els": [
+    {
+     "t": "big",
+     "value": "Rp475,3 T",
+     "label": "Subsidi + kompensasi s.d. 30 Nov",
+     "at": "sudah"
+    },
+    {
+     "t": "big",
+     "value": "37,7%",
+     "label": "Kenaikan dibanding Jan–Nov 2025",
+     "color": "red",
+     "at": "tiga puluh tujuh"
+    },
+    {
+     "t": "illus",
+     "kind": "subsidi",
+     "height": 360,
+     "at": "ditanggung"
+    }
+   ]
+  },
+  {
+   "eyebrow": "VIDEO LENGKAP",
+   "title": "Kenapa Desember jadi bulan penentu APBN?",
+   "src": "Kemenkeu, APBN KiTa 14 Des 2026",
+   "text": "Pertanyaannya, kenapa Desember jadi bulan penentu APBN tahun ini? Jawabannya ada di video lengkap, di channel Bedah Laporan.",
+   "outro": true,
+   "els": [
+    {
+     "t": "card",
+     "text": "Video lengkap @bedah_laporan",
+     "sub": "Isu harian tiap Senin dan Rabu",
+     "accent": true,
+     "at": "video lengkap"
+    }
+   ]
+  }
+ ]
+}
