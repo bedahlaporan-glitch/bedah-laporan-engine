@@ -407,3 +407,457 @@ def scene(kind,w,h,k,t,A,W_,M,R,G):
         d.text((w*0.70-25,wy-h*0.25),"Jaringan 150 kV",font=fsm,fill=tx,anchor="mm")
         d.text((w*0.03,h-18),"ilustrasi",font=fsm,fill=(220,226,232,a),anchor="lm")
     return im
+
+# ---- v5 (22 Des 2026): seri Sejarah — Tambora 1815 ----
+# kind: volcano, collapse, stratos, globe, frost, ashfall, storm, draisine
+import random as _rnd
+_scene_v5prev = scene
+_BG5 = {}
+def _vgrad(w,h,top,bot):
+    k=("g",w,h,top,bot)
+    if k not in _BG5:
+        im=Image.new("RGBA",(w,h)); d=ImageDraw.Draw(im)
+        for y in range(h):
+            u=y/max(1,h-1); d.line([(0,y),(w,y)],fill=tuple(int(top[i]+(bot[i]-top[i])*u) for i in range(3))+(255,))
+        _BG5[k]=im
+    return _BG5[k].copy()
+def _glow(im,cx,cy,r,col,steps=40,amax=120):
+    ov=Image.new("RGBA",im.size,(0,0,0,0)); d=ImageDraw.Draw(ov)
+    for i in range(steps,0,-1):
+        rr=r*i/steps; a=int(amax*(1-i/steps)**1.6/ (steps/14) +3)
+        d.ellipse([cx-rr,cy-rr,cx+rr,cy+rr],fill=col+(a,))
+    im.alpha_composite(ov)
+def _fade(im,a):
+    if a>=255: return im
+    al=im.getchannel("A").point(lambda v:v*a//255); im.putalpha(al); return im
+def _tag(d,w,h,G,txt="ilustrasi",side="r"):
+    d.text((w-16 if side=="r" else 16,h-14),txt,font=G("semi",22),fill=(220,226,232,200),anchor="rm" if side=="r" else "lm")
+def _mtn(w,h,peak_h,gy,crater=0.0):
+    cx=w*0.5; base=w*0.42; top=gy-peak_h; cw=w*0.05+crater*w*0.06
+    return [(cx-base,gy),(cx-base*0.55,gy-peak_h*0.35),(cx-cw*1.6,top+peak_h*0.06),(cx-cw,top),
+            (cx-cw*0.4,top+crater*peak_h*0.10),(cx+cw*0.4,top+crater*peak_h*0.10),(cx+cw,top),
+            (cx+cw*1.7,top+peak_h*0.07),(cx+base*0.6,gy-peak_h*0.30),(cx+base,gy)]
+
+def scene(kind,w,h,k,t,A,W_,M,R,G):
+    if kind not in ("volcano","collapse","stratos","globe","frost","ashfall","storm","draisine"):
+        return _scene_v5prev(kind,w,h,k,t,A,W_,M,R,G)
+    a=int(255*min(1,k/0.4)); rnd=_rnd.Random(7)
+    if kind=="volcano":
+        im=_vgrad(w,h,(10,12,28),(70,30,30)); d=ImageDraw.Draw(im)
+        for i in range(90):
+            x=rnd.random()*w; y=rnd.random()*h*0.45; tw=0.5+0.5*math.sin(t*2+i)
+            d.point((x,y),fill=(255,255,255,int(140*tw)))
+        gy=h*0.82; ph=h*0.36; cx=w*0.5; top=gy-ph
+        # kolom letusan: partikel abu membesar dan naik
+        grow=min(1,t/6.0)
+        ov=Image.new("RGBA",(w,h),(0,0,0,0)); od=ImageDraw.Draw(ov)
+        for i in range(160):
+            s=rnd.random(); ph_=(t*0.18+s)%1.0
+            yy=top-ph_*(top-20)*grow; spread=20+ph_*w*0.22*grow
+            xx=cx+(rnd.random()-0.5)*spread*2+math.sin(t*0.7+i)*12
+            r=18+ph_*70*grow*(0.6+rnd.random()*0.6)
+            g=int(70+60*rnd.random()); al=int(150*(1-ph_)**0.8)
+            od.ellipse([xx-r,yy-r,xx+r,yy+r],fill=(g,g-8,g-14,al))
+        im.alpha_composite(ov)
+        # cahaya lava di kawah
+        _glow(im,cx,top+6,140+20*math.sin(t*5),(255,110,20),amax=170)
+        d=ImageDraw.Draw(im)
+        # petir di dalam awan
+        if int(t*3)%5==0 and grow>0.5:
+            lx=cx+math.sin(t*7)*w*0.12; ly=top-h*0.35
+            pts=[(lx,ly)]
+            for j in range(6): pts.append((pts[-1][0]+rnd.uniform(-30,30),pts[-1][1]+h*0.04))
+            d.line(pts,fill=(200,220,255,230),width=4)
+        # bom lava melengkung
+        for i in range(14):
+            u=((t*0.6)+i/14)%1; vx=(rnd.random()-0.5)*w*0.5; vy=h*0.55*(0.6+rnd.random()*0.5)
+            x=cx+vx*u; y=top-vy*u+h*0.9*u*u
+            if y<gy: d.ellipse([x-6,y-6,x+6,y+6],fill=(255,150+int(80*(1-u)),40,230))
+        # gunung + lereng lava
+        d.polygon(_mtn(w,h,ph,gy),fill=(22,18,20,255))
+        for j,off in enumerate((-0.07,0.05,0.12)):
+            sx=cx+w*off*0.3; fl=min(1,max(0,(t-1.5-j*0.8)/4))
+            if fl>0:
+                ey=top+ph*0.15+ph*0.75*fl
+                d.line([(sx,top+10),(sx+w*off*0.8,(top+ey)/2),(sx+w*off*1.6,ey)],fill=(255,90,20,220),width=7)
+        # laut + pantulan
+        d.rectangle([0,gy,w,h],fill=(14,20,34,255))
+        ov2=Image.new("RGBA",(w,h),(0,0,0,0)); o2=ImageDraw.Draw(ov2)
+        for i in range(22):
+            y=gy+8+i*((h-gy)/22); ww=w*(0.03+0.12*rnd.random())*(1+0.15*math.sin(t*2+i))
+            o2.line([(cx-ww,y),(cx+ww,y)],fill=(255,120,40,int(90*(1-i/22))),width=2)
+        im.alpha_composite(ov2); d=ImageDraw.Draw(im)
+        d.text((24,30),"Tambora, Sumbawa · April 1815",font=G("semi",max(24,int(w/60))),fill=(236,234,229,230),anchor="lm")
+        _tag(d,w,h,G); return _fade(im,a)
+    if kind=="collapse":
+        im=_vgrad(w,h,(16,20,30),(30,36,48)); d=ImageDraw.Draw(im)
+        gy=h*0.88; H1=h*0.72; H2=H1*2851/4300; cx=w*0.5
+        u=min(1,max(0,(t-1.2)/3.5)); ph=H1+(H2-H1)*u
+        d.polygon(_mtn(w,h,H1,gy),outline=(245,165,36,150),fill=None) if False else None
+        old=_mtn(w,h,H1,gy)
+        for i in range(len(old)-1):
+            if i%1==0: d.line([old[i],old[i+1]],fill=(146,152,162,160),width=2)
+        d.polygon(_mtn(w,h,ph,gy,crater=u),fill=(58,48,44,255))
+        d.rectangle([0,gy,w,h],fill=(24,28,35,255))
+        x0=w*0.12
+        for val,hh,col in ((4300,H1,(146,152,162)),(2851,H2,(245,165,36))):
+            y=gy-hh; d.line([(x0,y),(w*0.88,y)],fill=col+(200,),width=2)
+            d.text((x0-10,y),f"± {val:,} m".replace(",","."),font=G("bold",max(26,int(w/50))),fill=col+(255,),anchor="rm")
+        if u>0.6:
+            _glow(im,cx,gy-ph+H1*0.04,90,(255,110,20),amax=90); d=ImageDraw.Draw(im)
+        d.text((w*0.88,gy-H1-18),"sebelum 1815",font=G("semi",24),fill=(146,152,162,255),anchor="rb")
+        d.text((w*0.88,gy-H2-18),"sesudah letusan",font=G("semi",24),fill=(245,165,36,255),anchor="rb")
+        _tag(d,w,h,G,"ilustrasi, skala tinggi sesuai sumber"); return _fade(im,a)
+    if kind=="stratos":
+        im=_vgrad(w,h,(8,10,22),(40,70,110)); d=ImageDraw.Draw(im)
+        gy=h*0.9; sy=h*0.42
+        d.rectangle([0,sy-2,w,sy+2],fill=(120,140,170,120))
+        d.text((24,sy-14),"STRATOSFER",font=G("bold",26),fill=(170,190,220,255),anchor="lb")
+        d.text((24,sy+14),"troposfer",font=G("semi",22),fill=(170,190,220,200),anchor="lt")
+        d.polygon([(w*0.12,gy),(w*0.2,gy-h*0.08),(w*0.24,gy),],fill=(30,26,26,255))
+        d.rectangle([0,gy,w,h],fill=(20,24,30,255))
+        cx=w*0.2; grow=min(1,t/4)
+        for i in range(80):
+            s=rnd.random(); u=(t*0.2+s)%1*grow
+            y=gy-h*0.08-u*(gy-h*0.08-h*0.18); x=cx+math.sin(i+t)*20+u*60
+            r=10+u*30; g=int(90+50*rnd.random())
+            d.ellipse([x-r,y-r,x+r,y+r],fill=(g,g,g,int(170*(1-u*0.7))))
+        # sabuk aerosol menyebar ke kanan
+        sp=min(1,max(0,(t-2)/6))
+        for i in range(260):
+            x=cx+rnd.random()*(w*0.78)*sp; y=h*0.18+rnd.random()*h*0.16+math.sin(t+x/80)*6
+            d.ellipse([x-3,y-3,x+3,y+3],fill=(250,215,110,int(200*rnd.random()+40)))
+        d.text((cx+30,h*0.12),"SO₂ → tetesan asam sulfat",font=G("semi",max(24,int(w/62))),fill=(250,215,110,255),anchor="lm")
+        # sinar matahari dipantulkan
+        for j in range(5):
+            x=w*0.55+j*w*0.08; y2=h*0.18+((t*120+j*40)%60)
+            d.line([(x+w*0.05,0),(x,h*0.2)],fill=(255,235,150,170),width=3)
+            d.line([(x,h*0.2),(x+w*0.05,h*0.02)],fill=(255,180,90,110),width=2)
+        _tag(d,w,h,G); return _fade(im,a)
+    if kind=="globe":
+        im=_vgrad(w,h,(6,8,16),(14,18,30)); d=ImageDraw.Draw(im)
+        for i in range(120):
+            d.point((rnd.random()*w,rnd.random()*h),fill=(255,255,255,int(90+90*rnd.random())))
+        R=min(w,h)*0.40; cx,cy=w*0.5,h*0.5
+        _glow(im,cx,cy,R*1.25,(60,120,220),amax=60); d=ImageDraw.Draw(im)
+        d.ellipse([cx-R,cy-R,cx+R,cy+R],fill=(22,60,110,255))
+        rot=t*0.35
+        # benua sederhana (bercak) berputar
+        for i in range(26):
+            lon=rnd.random()*6.28; lat=(rnd.random()-0.5)*2.4
+            x3=math.cos(lat)*math.sin(lon+rot); z=math.cos(lat)*math.cos(lon+rot)
+            if z>0:
+                px=cx+R*x3; py=cy-R*math.sin(lat); rr=R*(0.05+0.1*rnd.random())*(0.4+0.6*z)
+                d.ellipse([px-rr,py-rr*0.7,px+rr,py+rr*0.7],fill=(40,110,70,int(200*z+40)))
+        for lat in (-60,-30,0,30,60):
+            yy=cy-R*math.sin(math.radians(lat)); rx=R*math.cos(math.radians(lat))
+            d.arc([cx-rx,yy-rx*0.12,cx+rx,yy+rx*0.12],0,180,fill=(120,170,230,90),width=1)
+        # tabir aerosol: mula-mula sabuk khatulistiwa (2 minggu), lalu ke kedua belahan (>2 bulan)
+        phase=min(1,max(0,(t-1)/7))
+        ov=Image.new("RGBA",(w,h),(0,0,0,0)); od=ImageDraw.Draw(ov)
+        band=0.12+0.88*phase
+        for i in range(500):
+            lat=(rnd.random()-0.5)*math.pi*band; lon=rnd.random()*6.28
+            x3=math.cos(lat)*math.sin(lon+rot*1.3); z=math.cos(lat)*math.cos(lon+rot*1.3)
+            if z>-0.1:
+                px=cx+R*1.02*x3; py=cy-R*1.02*math.sin(lat)
+                od.ellipse([px-4,py-4,px+4,py+4],fill=(235,200,120,int(70+90*max(0,z))))
+        im.alpha_composite(ov); d=ImageDraw.Draw(im)
+        # terminator bayangan
+        sh=Image.new("RGBA",(w,h),(0,0,0,0)); sd=ImageDraw.Draw(sh)
+        sd.ellipse([cx-R*0.55,cy-R,cx+R*1.45,cy+R],fill=(0,0,0,110))
+        m=Image.new("L",(w,h),0); ImageDraw.Draw(m).ellipse([cx-R,cy-R,cx+R,cy+R],fill=255)
+        sh.putalpha(Image.composite(sh.getchannel("A"),Image.new("L",(w,h),0),m)); im.alpha_composite(sh); d=ImageDraw.Draw(im)
+        lab="± 2 minggu: sabuk khatulistiwa" if phase<0.35 else "> 2 bulan: kedua belahan bumi"
+        d.text((cx,h-30),lab,font=G("semi",max(24,int(w/60))),fill=(235,200,120,255),anchor="mm")
+        _tag(d,w,h,G,"ilustrasi","l"); return _fade(im,a)
+    if kind=="frost":
+        im=_vgrad(w,h,(70,84,100),(150,160,168)); d=ImageDraw.Draw(im)
+        sx,sy=w*0.78,h*0.2
+        _glow(im,sx,sy,90,(255,230,170),amax=60); d=ImageDraw.Draw(im)
+        d.ellipse([sx-34,sy-34,sx+34,sy+34],fill=(240,225,190,160))
+        for i in range(6):  # kabut
+            y=h*0.12+i*30; x=((t*20+i*170)%(w+400))-200
+            d.ellipse([x-220,y-30,x+220,y+30],fill=(190,196,204,60))
+        gy=h*0.72
+        d.rectangle([0,gy,w,h],fill=(96,86,58,255))
+        for i in range(70):  # tangkai gandum layu, tertimbun salju
+            x=(i+0.5)*w/70; sway=math.sin(t*1.5+i*0.4)*8; hh=h*0.16*(0.7+0.3*rnd.random())
+            tip=(x+sway+hh*0.25,gy-hh*0.85)
+            d.line([(x,gy),tip],fill=(150,130,70,255),width=3)
+            d.ellipse([tip[0]-5,tip[1]-12,tip[0]+5,tip[1]+6],fill=(170,140,70,255))
+            d.ellipse([tip[0]-6,tip[1]-14,tip[0]+6,tip[1]-6],fill=(240,244,248,230))
+        snow=min(1,t/6); d.rectangle([0,gy+h*0.06-snow*h*0.02,w,h],fill=(236,240,244,int(150*snow)))
+        for i in range(220):
+            x=(rnd.random()*w+math.sin(t+i)*20)%w; y=(rnd.random()*h+t*70*(0.5+rnd.random()))%h
+            r=2+rnd.random()*3; d.ellipse([x-r,y-r,x+r,y+r],fill=(255,255,255,220))
+        # termometer turun
+        tx,ty0,ty1=w*0.08,h*0.12,h*0.6; lvl=0.75-0.4*min(1,t/4)
+        d.rounded_rectangle([tx-14,ty0,tx+14,ty1],14,fill=(255,255,255,200))
+        d.rounded_rectangle([tx-7,ty0+(ty1-ty0)*(1-lvl),tx+7,ty1],7,fill=(80,150,230,255))
+        d.ellipse([tx-26,ty1-10,tx+26,ty1+42],fill=(80,150,230,255))
+        d.text((w*0.5,h*0.08),"Musim panas 1816",font=G("bold",max(28,int(w/48))),fill=(255,255,255,240),anchor="mm")
+        _tag(d,w,h,G); return _fade(im,a)
+    if kind=="ashfall":
+        im=_vgrad(w,h,(60,52,46),(120,108,92)); d=ImageDraw.Draw(im)
+        dark=min(1,t/5); d.rectangle([0,0,w,h],fill=(20,16,14,int(150*dark)))
+        gy=h*0.70
+        d.rectangle([0,gy,w,h],fill=(70,100,60,255))
+        for r in range(4):  # petak sawah
+            y=gy+r*(h-gy)/4; d.line([(0,y),(w,y)],fill=(110,140,80,255),width=2)
+        for i in range(12):
+            x=w*0.08+i*w*0.08; d.polygon([(x,gy-60),(x+50,gy-100),(x+100,gy-60)],fill=(110,70,50,255)); d.rectangle([x+10,gy-60,x+90,gy],fill=(150,120,90,255))
+        acc=min(1,t/7)
+        d.rectangle([0,gy-acc*h*0.04,w,h],fill=(150,146,140,int(170*acc)))
+        for i in range(400):
+            x=(rnd.random()*w+t*25)%w; y=(rnd.random()*h+t*90*(0.4+rnd.random()))%h
+            d.point((x,y),fill=(210,205,198,230)); d.point((x+1,y),fill=(210,205,198,180))
+        d.text((w*0.5,h*0.1),"Abu menutup sawah dan desa",font=G("bold",max(26,int(w/50))),fill=(245,240,232,240),anchor="mm")
+        _tag(d,w,h,G); return _fade(im,a)
+    if kind=="storm":
+        im=_vgrad(w,h,(12,14,24),(28,30,44)); d=ImageDraw.Draw(im)
+        flash=1 if (int(t*2.2)%7==0) else 0
+        wx0,wy0,wx1,wy1=w*0.30,h*0.08,w*0.70,h*0.82
+        d.rectangle([wx0,wy0,wx1,wy1],fill=(50+120*flash,60+120*flash,90+120*flash,255))
+        if flash:
+            pts=[(w*0.5,wy0)]
+            for j in range(7): pts.append((pts[-1][0]+rnd.uniform(-40,40),pts[-1][1]+(wy1-wy0)/8))
+            d.line(pts,fill=(255,255,255,255),width=5)
+        for i in range(160):
+            x=wx0+rnd.random()*(wx1-wx0); y=wy0+((rnd.random()*(wy1-wy0))+t*500)%(wy1-wy0)
+            d.line([(x,y),(x-6,y+24)],fill=(170,190,230,160),width=2)
+        d.rectangle([wx0,wy0,wx1,wy1],outline=(90,70,50,255),width=18)
+        d.line([((wx0+wx1)/2,wy0),((wx0+wx1)/2,wy1)],fill=(90,70,50,255),width=12)
+        d.line([(wx0,(wy0+wy1)/2),(wx1,(wy0+wy1)/2)],fill=(90,70,50,255),width=12)
+        d.rectangle([0,wy1+10,w,h],fill=(40,30,24,255))
+        cx,cy=w*0.82,wy1-10  # lilin
+        _glow(im,cx,cy-60,150+10*math.sin(t*9),(255,190,90),amax=110); d=ImageDraw.Draw(im)
+        d.rectangle([cx-12,cy-50,cx+12,cy+20],fill=(236,230,210,255))
+        fl=6*math.sin(t*11); d.polygon([(cx,cy-95+fl),(cx-10,cy-55),(cx+10,cy-55)],fill=(255,200,90,255))
+        bx=w*0.12; d.rectangle([bx,wy1-40,bx+200,wy1+10],fill=(120,40,30,255)); d.rectangle([bx+8,wy1-32,bx+192,wy1-28],fill=(220,200,150,255))
+        d.text((w*0.5,h-30),"Villa Diodati, Juni 1816",font=G("semi",max(24,int(w/60))),fill=(236,234,229,230),anchor="mm")
+        _tag(d,w,h,G); return _fade(im,a)
+    # draisine
+    im=_vgrad(w,h,(30,40,60),(80,90,100)); d=ImageDraw.Draw(im)
+    gy=h*0.78
+    for i in range(8):
+        x=((i*w/6)-t*160)%(w+200)-100; d.polygon([(x,gy),(x+60,gy-h*0.25),(x+120,gy)],fill=(40,60,50,255))
+    d.rectangle([0,gy,w,h],fill=(60,52,44,255))
+    for i in range(30):
+        x=((i*w/30)-t*300)%w; d.line([(x,gy+30),(x+30,gy+30)],fill=(90,80,66,255),width=3)
+    cx=w*0.5; bob=math.sin(t*6)*4; r=h*0.13; wy=gy-r
+    for wxp in (cx-r*1.6,cx+r*1.6):
+        d.ellipse([wxp-r,wy-r,wxp+r,wy+r],outline=(200,170,110,255),width=8)
+        for j in range(8):
+            an=-t*4+j*math.pi/4; d.line([(wxp,wy),(wxp+r*math.cos(an),wy+r*math.sin(an))],fill=(200,170,110,200),width=3)
+    d.line([(cx-r*1.6,wy),(cx-r*0.3,wy-r*0.9+bob),(cx+r*1.6,wy)],fill=(140,90,50,255),width=14)
+    d.line([(cx+r*1.3,wy-r*1.6+bob),(cx+r*1.6,wy)],fill=(140,90,50,255),width=8)
+    d.line([(cx+r*1.1,wy-r*1.6+bob),(cx+r*1.5,wy-r*1.6+bob)],fill=(140,90,50,255),width=8)
+    d.text((w*0.5,h*0.1),"Draisine, cikal bakal sepeda",font=G("bold",max(26,int(w/50))),fill=(245,240,232,240),anchor="mm")
+    _tag(d,w,h,G); return _fade(im,a)
+
+# ---- v6 (22 Des 2026): kind "storyteller" — tokoh pencerita animasi (seri Sejarah) ----
+_scene_v6prev = scene
+def scene(kind,w,h,k,t,A,W_,M,R,G):
+    if kind!="storyteller": return _scene_v6prev(kind,w,h,k,t,A,W_,M,R,G)
+    a=int(255*min(1,k/0.4)); S=2; W2,H2=w*S,h*S
+    im=_vgrad(W2,H2,(34,24,20),(60,40,30)); d=ImageDraw.Draw(im)
+    # rak buku di belakang
+    for r in range(3):
+        y=H2*0.12+r*H2*0.2; d.rectangle([W2*0.05,y+H2*0.16,W2*0.42,y+H2*0.18],fill=(70,46,30,255))
+        x=W2*0.06; rr=_rnd.Random(r)
+        while x<W2*0.41:
+            bw=W2*0.012*(1+rr.random()); bh=H2*0.13*(0.7+0.3*rr.random())
+            c=rr.choice([(120,50,40),(60,80,110),(150,120,60),(70,100,70),(110,80,60)])
+            d.rectangle([x,y+H2*0.16-bh,x+bw,y+H2*0.16],fill=c+(255,)); x+=bw+3
+    # jendela malam dengan bulan
+    d.rectangle([W2*0.62,H2*0.08,W2*0.92,H2*0.5],fill=(20,26,48,255),outline=(90,60,40,255),width=14)
+    d.ellipse([W2*0.83,H2*0.12,W2*0.88,H2*0.12+W2*0.05],fill=(240,230,200,255))
+    # meja
+    ty=H2*0.74; d.rectangle([0,ty,W2,H2],fill=(80,52,34,255)); d.rectangle([0,ty,W2,ty+10],fill=(110,74,48,255))
+    # lampu minyak + cahaya
+    lx,ly=W2*0.80,ty-H2*0.02
+    _glow(im,lx,ly-H2*0.16,H2*0.42+10*math.sin(t*7),(255,180,80),amax=120); d=ImageDraw.Draw(im)
+    d.rectangle([lx-30,ly-20,lx+30,ly],fill=(150,110,50,255)); d.ellipse([lx-36,ly-110,lx+36,ly-20],fill=(255,240,200,90),outline=(200,170,110,255),width=4)
+    fl=5*math.sin(t*12); d.polygon([(lx,ly-95+fl),(lx-12,ly-45),(lx+12,ly-45)],fill=(255,200,90,255))
+    # tokoh: tubuh
+    cx=W2*0.5; nod=math.sin(t*2.1)*4+math.sin(t*0.7)*3; hy=H2*0.36+nod
+    d.polygon([(cx-W2*0.13,ty+6),(cx-W2*0.10,H2*0.52),(cx+W2*0.10,H2*0.52),(cx+W2*0.13,ty+6)],fill=(46,70,96,255))
+    d.polygon([(cx-W2*0.03,H2*0.52),(cx,H2*0.6),(cx+W2*0.03,H2*0.52)],fill=(230,220,200,255))
+    # tangan memberi isyarat
+    g=math.sin(t*1.7)
+    hx,hyy=cx+W2*0.15,ty-H2*0.08-g*H2*0.05
+    d.line([(cx+W2*0.09,H2*0.56),(cx+W2*0.13,ty-H2*0.04),(hx,hyy)],fill=(46,70,96,255),width=int(W2*0.03))
+    d.ellipse([hx-26,hyy-26,hx+26,hyy+26],fill=(196,146,110,255))
+    # buku terbuka di meja
+    bx,by=cx-W2*0.08,ty-10
+    d.polygon([(bx-W2*0.09,by+20),(bx,by),(bx,by+40),(bx-W2*0.09,by+55)],fill=(236,226,200,255))
+    d.polygon([(bx+W2*0.09,by+20),(bx,by),(bx,by+40),(bx+W2*0.09,by+55)],fill=(226,214,186,255))
+    for j in range(4):
+        d.line([(bx-W2*0.08,by+18+j*8),(bx-W2*0.01,by+4+j*8)],fill=(150,140,120,255),width=2)
+    d.line([(bx-W2*0.08,by+52),(bx-W2*0.06,by+36)],fill=(150,140,120,255),width=2)
+    # kepala
+    hr=W2*0.065
+    d.rectangle([cx-hr*0.35,hy+hr*0.8,cx+hr*0.35,hy+hr*1.4],fill=(180,132,98,255))
+    d.ellipse([cx-hr,hy-hr*1.1,cx+hr,hy+hr*1.05],fill=(196,146,110,255))
+    # peci
+    d.rounded_rectangle([cx-hr*0.92,hy-hr*1.35,cx+hr*0.92,hy-hr*0.62],12,fill=(28,28,32,255))
+    # rambut samping & janggut tipis
+    d.chord([cx-hr*0.7,hy+hr*0.2,cx+hr*0.7,hy+hr*1.15],0,180,fill=(210,206,200,255))
+    # mata berkedip
+    blink=(t%4.2)<0.14
+    for ex in (-0.38,0.38):
+        x=cx+hr*ex; y=hy-hr*0.15
+        if blink: d.line([(x-12,y),(x+12,y)],fill=(40,30,26,255),width=5)
+        else: d.ellipse([x-11,y-11,x+11,y+11],fill=(40,30,26,255)); d.ellipse([x-3,y-7,x+3,y-1],fill=(255,255,255,220))
+        d.line([(x-18,y-26),(x+18,y-28)],fill=(200,196,190,255),width=6)
+    # kacamata
+    for ex in (-0.38,0.38):
+        x=cx+hr*ex; y=hy-hr*0.15; d.ellipse([x-26,y-24,x+26,y+24],outline=(150,120,60,255),width=4)
+    d.line([(cx-hr*0.38+26,hy-hr*0.15),(cx+hr*0.38-26,hy-hr*0.15)],fill=(150,120,60,255),width=4)
+    # mulut bicara
+    op=abs(math.sin(t*9.0))*abs(math.sin(t*2.3+1))*0.9
+    my=hy+hr*0.42; mw=hr*0.32
+    d.ellipse([cx-mw,my-4,cx+mw,my+4+op*hr*0.30],fill=(90,40,40,255))
+    im=im.resize((w,h),Image.LANCZOS); d=ImageDraw.Draw(im)
+    d.text((16,h-14),"ilustrasi",font=G("semi",22),fill=(220,226,232,200),anchor="lm")
+    return _fade(im,a)
+
+# ---- v7 (22 Des 2026): "storyteller" semi-realistis (lukisan digital) ----
+from PIL import ImageFilter as _IF
+_scene_v7prev = scene
+_ST = {}
+def _soft(size,draw_fn,blur):
+    L=Image.new("L",size,0); draw_fn(ImageDraw.Draw(L)); return L.filter(_IF.GaussianBlur(blur))
+def _paint(base,mask,col,alpha=1.0):
+    lay=Image.new("RGBA",base.size,col+(0,)); lay.putalpha(mask.point(lambda v:int(v*alpha))); base.alpha_composite(lay)
+def _st_build(w,h):
+    S=2; W2,H2=w*S,h*S
+    bg=_vgrad(W2,H2,(30,22,18),(58,38,28)); d=ImageDraw.Draw(bg)
+    for r in range(3):
+        y=H2*0.10+r*H2*0.2; d.rectangle([W2*0.04,y+H2*0.16,W2*0.36,y+H2*0.18],fill=(66,44,30,255))
+        x=W2*0.05; rr=_rnd.Random(r)
+        while x<W2*0.35:
+            bw=W2*0.011*(1+rr.random()); bh=H2*0.13*(0.7+0.3*rr.random())
+            c=rr.choice([(110,46,38),(56,74,100),(140,112,58),(64,92,64),(100,74,56)])
+            d.rectangle([x,y+H2*0.16-bh,x+bw,y+H2*0.16],fill=c+(255,)); d.line([(x+2,y+H2*0.16-bh+8),(x+2,y+H2*0.16-8)],fill=(255,255,255,40),width=2); x+=bw+3
+    d.rectangle([W2*0.66,H2*0.08,W2*0.94,H2*0.48],fill=(16,22,42,255),outline=(84,56,38,255),width=14)
+    d.ellipse([W2*0.85,H2*0.12,W2*0.895,H2*0.12+W2*0.045],fill=(236,226,196,255))
+    ty=H2*0.76; d.rectangle([0,ty,W2,H2],fill=(74,48,32,255)); d.rectangle([0,ty,W2,ty+10],fill=(104,70,46,255))
+    lx,ly=W2*0.84,ty
+    _glow(bg,lx,ly-H2*0.18,H2*0.5,(255,176,80),amax=110); d=ImageDraw.Draw(bg)
+    d.rectangle([lx-30,ly-20,lx+30,ly],fill=(140,104,48,255))
+    # tubuh (kemeja batik gelap + jas)
+    cx=W2*0.5; hr=H2*0.165
+    body=Image.new("RGBA",(W2,H2),(0,0,0,0)); bd=ImageDraw.Draw(body)
+    sh_y=H2*0.57
+    bd.polygon([(cx-W2*0.15,ty+8),(cx-W2*0.13,sh_y+30),(cx-W2*0.07,sh_y),(cx+W2*0.07,sh_y),(cx+W2*0.13,sh_y+30),(cx+W2*0.15,ty+8)],fill=(40,52,70,255))
+    bd.polygon([(cx-W2*0.04,sh_y),(cx,sh_y+H2*0.16),(cx+W2*0.04,sh_y)],fill=(120,70,40,255))
+    for i in range(10):
+        yy=sh_y+12+i*H2*0.016; bd.line([(cx-W2*0.03+i*2,yy),(cx+W2*0.03-i*2,yy)],fill=(170,110,60,255),width=3)
+    bd.polygon([(cx-W2*0.07,sh_y),(cx-W2*0.025,sh_y+H2*0.2),(cx-W2*0.045,sh_y)],fill=(30,40,56,255))
+    bd.polygon([(cx+W2*0.07,sh_y),(cx+W2*0.025,sh_y+H2*0.2),(cx+W2*0.045,sh_y)],fill=(30,40,56,255))
+    m=_soft((W2,H2),lambda q:q.polygon([(cx+W2*0.05,sh_y),(cx+W2*0.15,ty),(cx+W2*0.06,ty)],fill=255),18)
+    _paint(body,m,(0,0,0),0.35)
+    # leher
+    bd=ImageDraw.Draw(body); bd.rounded_rectangle([cx-hr*0.30,sh_y-hr*0.62,cx+hr*0.30,sh_y+10],20,fill=(160,112,82,255))
+    # buku
+    bx,by=cx-W2*0.06,ty-6
+    bd.polygon([(bx-W2*0.1,by+24),(bx,by),(bx,by+44),(bx-W2*0.1,by+60)],fill=(232,222,196,255))
+    bd.polygon([(bx+W2*0.1,by+24),(bx,by),(bx,by+44),(bx+W2*0.1,by+60)],fill=(220,208,180,255))
+    for j in range(5): bd.line([(bx-W2*0.09,by+22+j*7),(bx-W2*0.01,by+5+j*7)],fill=(140,130,110,255),width=2); bd.line([(bx+W2*0.01,by+5+j*7),(bx+W2*0.09,by+22+j*7)],fill=(140,130,110,255),width=2)
+    # kepala (lapisan terpisah agar bisa mengangguk)
+    HW,HH=int(hr*2.6),int(hr*3.0); hc=(HW/2,HH*0.52)
+    head=Image.new("RGBA",(HW,HH),(0,0,0,0)); hd=ImageDraw.Draw(head)
+    fx0,fy0,fx1,fy1=hc[0]-hr*0.78,hc[1]-hr*1.0,hc[0]+hr*0.78,hc[1]+hr*1.02
+    for ex in (-1,1):  # telinga
+        ex0=hc[0]+ex*hr*0.80; hd.ellipse([ex0-hr*0.14,hc[1]-hr*0.18,ex0+hr*0.14,hc[1]+hr*0.28],fill=(176,124,90,255))
+    hd.ellipse([fx0,fy0,fx1,fy1],fill=(190,138,102,255))
+    fm=Image.new("L",(HW,HH),0); ImageDraw.Draw(fm).ellipse([fx0,fy0,fx1,fy1],fill=255)
+    def clip(L): return Image.composite(L,Image.new("L",(HW,HH),0),fm)
+    # gradasi: tepi gelap, sisi kanan diterangi lampu
+    _paint(head,clip(_soft((HW,HH),lambda q:q.ellipse([fx0+hr*0.25,fy0+hr*0.2,fx1-hr*0.25,fy1-hr*0.25],fill=255),hr*0.25).point(lambda v:255-v)),(90,56,40),0.55)
+    _paint(head,clip(_soft((HW,HH),lambda q:q.ellipse([hc[0],fy0+hr*0.3,fx1+hr*0.2,fy1-hr*0.4],fill=255),hr*0.3)),(255,200,140),0.28)
+    # rongga mata, hidung, pipi
+    for ex in (-0.34,0.34):
+        _paint(head,_soft((HW,HH),lambda q,ex=ex:q.ellipse([hc[0]+hr*ex-hr*0.22,hc[1]-hr*0.30,hc[0]+hr*ex+hr*0.22,hc[1]-hr*0.02],fill=255),hr*0.07),(110,68,50),0.45)
+        _paint(head,_soft((HW,HH),lambda q,ex=ex:q.ellipse([hc[0]+hr*ex*1.3-hr*0.16,hc[1]+hr*0.05,hc[0]+hr*ex*1.3+hr*0.16,hc[1]+hr*0.30],fill=255),hr*0.09),(200,100,90),0.25)
+    _paint(head,_soft((HW,HH),lambda q:q.polygon([(hc[0]-hr*0.02,hc[1]-hr*0.18),(hc[0]-hr*0.13,hc[1]+hr*0.24),(hc[0]+hr*0.02,hc[1]+hr*0.27)],fill=255),hr*0.04),(110,68,50),0.55)
+    _paint(head,_soft((HW,HH),lambda q:q.ellipse([hc[0]-hr*0.17,hc[1]+hr*0.18,hc[0]+hr*0.17,hc[1]+hr*0.32],fill=255),hr*0.03),(120,74,54),0.5)
+    _paint(head,_soft((HW,HH),lambda q:q.ellipse([hc[0]+hr*0.02,hc[1]-hr*0.05,hc[0]+hr*0.09,hc[1]+hr*0.18],fill=255),hr*0.03),(255,220,190),0.4)
+    hd=ImageDraw.Draw(head)
+    for i in range(3):  # kerut dahi
+        y=hc[1]-hr*(0.52+i*0.1); hd.arc([hc[0]-hr*0.4,y-hr*0.05,hc[0]+hr*0.4,y+hr*0.08],200,340,fill=(140,94,70,170),width=3)
+    # rambut uban di sisi + peci
+    for ex in (-1,1):
+        hd.chord([hc[0]+ex*hr*0.78-hr*0.16,hc[1]-hr*0.6,hc[0]+ex*hr*0.78+hr*0.16,hc[1]+hr*0.15],90 if ex<0 else 270,270 if ex<0 else 90,fill=(205,200,194,255))
+    hd.rounded_rectangle([hc[0]-hr*0.82,fy0-hr*0.38,hc[0]+hr*0.82,fy0+hr*0.36],hr*0.12,fill=(26,26,30,255))
+    hd.chord([hc[0]-hr*0.82,fy0+hr*0.1,hc[0]+hr*0.82,fy0+hr*0.6],180,360,fill=(26,26,30,255))
+    hd.line([(hc[0]-hr*0.78,fy0-hr*0.3),(hc[0]+hr*0.78,fy0-hr*0.3)],fill=(60,60,66,255),width=3)
+    # alis
+    for ex in (-1,1):
+        x=hc[0]+ex*hr*0.34
+        for j in range(9):
+            hd.line([(x-ex*hr*0.2+ex*j*hr*0.045,hc[1]-hr*0.33+abs(j-4)*1.2),(x-ex*hr*0.2+ex*j*hr*0.045+ex*8,hc[1]-hr*0.38)],fill=(212,208,200,255),width=4)
+    st={"bg":bg,"body":body,"head":head,"hc":hc,"hr":hr,"cx":cx,"hy":sh_y-hr*0.30-(hc[1]+hr*1.02),"S":S,"lamp":(lx,ly)}
+    # lapisan atas: kumis & janggut uban + kacamata (digambar setelah mulut)
+    top=Image.new("RGBA",(HW,HH),(0,0,0,0)); td=ImageDraw.Draw(top)
+    rr=_rnd.Random(3)
+    for i in range(160):
+        u=rr.random(); x=hc[0]+(u-0.5)*hr*1.1; y=hc[1]+hr*(0.62+0.32*rr.random())-abs(u-0.5)*hr*0.4
+        td.line([(x,y),(x+rr.uniform(-4,4),y+hr*0.08)],fill=(222,218,210,230),width=3)
+    for ex in (-1,1):
+        for j in range(14):
+            x=hc[0]+ex*j*hr*0.022; td.line([(x,hc[1]+hr*0.34),(x+ex*hr*0.05,hc[1]+hr*0.46)],fill=(226,222,214,255),width=4)
+    for ex in (-0.34,0.34):
+        x=hc[0]+hr*ex; y=hc[1]-hr*0.16
+        td.rounded_rectangle([x-hr*0.2,y-hr*0.14,x+hr*0.2,y+hr*0.14],hr*0.06,outline=(170,136,70,255),width=4)
+    td.line([(hc[0]-hr*0.14,hc[1]-hr*0.18),(hc[0]+hr*0.14,hc[1]-hr*0.18)],fill=(170,136,70,255),width=4)
+    st["top"]=top
+    return st
+
+def scene(kind,w,h,k,t,A,W_,M,R,G):
+    if kind!="storyteller": return _scene_v7prev(kind,w,h,k,t,A,W_,M,R,G)
+    key=(w,h)
+    if key not in _ST: _ST[key]=_st_build(w,h)
+    st=_ST[key]; a=int(255*min(1,k/0.4)); S=st["S"]
+    im=st["bg"].copy(); d=ImageDraw.Draw(im)
+    lx,ly=st["lamp"]; fl=6*math.sin(t*12)
+    d.ellipse([lx-36,ly-120,lx+36,ly-20],fill=(255,240,200,255),outline=(200,170,110,255),width=4)
+    d.polygon([(lx,ly-100+fl),(lx-13,ly-48),(lx+13,ly-48)],fill=(255,190,80,255))
+    im.alpha_composite(st["body"])
+    # tangan bergerak
+    cx=st["cx"]; ty=im.size[1]*0.76; g=math.sin(t*1.6)
+    hx,hy=cx+im.size[0]*0.17,ty-im.size[1]*0.10-g*im.size[1]*0.05
+    d=ImageDraw.Draw(im)
+    d.line([(cx+im.size[0]*0.11,im.size[1]*0.58),(cx+im.size[0]*0.15,ty-im.size[1]*0.03),(hx,hy)],fill=(40,52,70,255),width=int(im.size[0]*0.032))
+    d.ellipse([hx-30,hy-34,hx+30,hy+30],fill=(184,132,98,255)); d.ellipse([hx-10,hy-46,hx+8,hy-20],fill=(184,132,98,255))
+    # kepala + mata + mulut
+    head=st["head"].copy(); hd=ImageDraw.Draw(head); hc=st["hc"]; hr=st["hr"]
+    look=math.sin(t*0.5)*hr*0.03
+    ph=t%4.3; lid=math.sin(math.pi*ph/0.32) if ph<0.32 else 0.0
+    for ex in (-0.34,0.34):
+        x=hc[0]+hr*ex; y=hc[1]-hr*0.16
+        hd.ellipse([x-hr*0.12,y-hr*0.065,x+hr*0.12,y+hr*0.065],fill=(236,230,222,255))
+        hd.ellipse([x-hr*0.06+look,y-hr*0.06,x+hr*0.06+look,y+hr*0.06],fill=(70,46,30,255))
+        hd.ellipse([x-hr*0.03+look,y-hr*0.03,x+hr*0.03+look,y+hr*0.03],fill=(16,12,10,255))
+        hd.ellipse([x+look,y-hr*0.04,x+hr*0.022+look,y-hr*0.018],fill=(255,255,255,230))
+        if lid>0.02:
+            hd.rectangle([x-hr*0.14,y-hr*0.08,x+hr*0.14,y-hr*0.08+lid*hr*0.16],fill=(176,124,92,255))
+            hd.line([(x-hr*0.12,y-hr*0.08+lid*hr*0.16),(x+hr*0.12,y-hr*0.08+lid*hr*0.16)],fill=(90,56,44,255),width=3)
+        hd.arc([x-hr*0.13,y-hr*0.09,x+hr*0.13,y+hr*0.02],200,340,fill=(110,70,54,255),width=4)
+    op=0.45*math.sin(t*4.6)+0.30*math.sin(t*2.7+1.3)+0.15*math.sin(t*7.9+0.4)+0.25
+    op=max(0.0,min(1.0,op))
+    my=hc[1]+hr*0.50; mw=hr*0.19
+    hd.ellipse([hc[0]-mw,my-hr*0.03,hc[0]+mw,my+hr*0.03+op*hr*0.14],fill=(80,34,34,255))
+    if op>0.25: hd.rectangle([hc[0]-mw*0.6,my-hr*0.02,hc[0]+mw*0.6,my+hr*0.012],fill=(230,224,214,255))
+    head.alpha_composite(st["top"])
+    nod=math.sin(t*2.1)*5+math.sin(t*0.7)*4; tilt=math.sin(t*0.9)*2.2
+    head=head.rotate(tilt,resample=Image.BICUBIC,center=hc)
+    im.alpha_composite(head,(int(cx-hc[0]),int(st["hy"]+nod)))
+    u=min(1.0,t/14.0); z=1+0.10*(u*u*(3-2*u))
+    W2,H2=im.size; fy=st["hy"]+hc[1]
+    cw,ch=W2/z,H2/z; x0=min(max(0,cx-cw/2),W2-cw); y0=min(max(0,fy-ch*0.42),H2-ch)
+    out=im.crop((int(x0),int(y0),int(x0+cw),int(y0+ch))).resize((w,h),Image.LANCZOS); d=ImageDraw.Draw(out)
+    d.text((16,h-14),"ilustrasi",font=G("semi",22),fill=(220,226,232,200),anchor="lm")
+    return _fade(out,a)
